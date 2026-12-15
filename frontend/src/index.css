@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #171717;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #171717;
+}
+.icon-button:hover { color: #737373; }
+.hero {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.56) 58%, rgba(0,0,0,.2) 100%),
+    url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85")
+    center 35% / cover no-repeat;
+}
+.category-tile { background: linear-gradient(145deg, #fafafa, #eeeeee); }
+.category-tile:hover { background: #f5f5f5; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
