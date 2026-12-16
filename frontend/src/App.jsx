@@ -115,11 +115,10 @@ export default function App() {
               <button
                 key={category.name}
                 onClick={() => setSelectedCategory(category.name)}
-                className={`category-tile group flex min-h-40 flex-col justify-end border p-5 text-left transition md:min-h-56 md:p-8 ${
-                  selectedCategory === category.name
+                className={`category-tile group flex min-h-40 flex-col justify-end border p-5 text-left transition md:min-h-56 md:p-8 ${selectedCategory === category.name
                     ? "border-neutral-950 bg-neutral-950 text-white"
                     : "border-neutral-200 hover:border-neutral-950"
-                }`}
+                  }`}
               >
                 <span className="mb-2 text-xs text-neutral-500">0{index + 1}</span>
                 <h3 className="text-lg font-black md:text-2xl">{category.name}</h3>
@@ -176,6 +175,35 @@ export default function App() {
       <footer id="contact" className="bg-neutral-950 px-6 py-12 text-center text-white">
         <p className="text-xl font-black tracking-[0.2em]">KINGSYRE FASHIONS</p>
         <p className="mt-3 text-sm text-neutral-400">Style That Defines You.</p>
+        <p className="mt-3 text-sm text-neutral-300">Owner: Sai / Naveen</p>
+
+        <div className="mt-5 space-y-2 text-sm text-neutral-300">
+          <p>
+            📞{" "}
+            <a href="tel:+917901291511" className="underline hover:text-white">79012 91511</a>
+            {" / "}
+            <a href="tel:+918978818415" className="underline hover:text-white">89788 18415</a>
+          </p>
+          <p>
+            📧{" "}
+            <a href="mailto:orders.kingsyrefashions@gmail.com" className="underline hover:text-white">
+              orders.kingsyrefashions@gmail.com
+            </a>
+          </p>
+          <p>
+            📸{" "}
+            <a href="https://www.instagram.com/kingsyre._fashions" target="_blank" rel="noreferrer" className="underline hover:text-white">
+              @kingsyre._fashions
+            </a>
+          </p>
+          <p>
+            📍{" "}
+            <a href="https://maps.app.goo.gl/MCRdCq2SSD2CKiUr5" target="_blank" rel="noreferrer" className="underline hover:text-white">
+              View Shop Location on Google Maps →
+            </a>
+          </p>
+        </div>
+
         <p className="mt-6 text-xs text-neutral-500">
           © {new Date().getFullYear()} KINGSYRE FASHIONS. All rights reserved.
         </p>
