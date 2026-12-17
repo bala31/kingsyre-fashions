@@ -83,8 +83,12 @@ export default function App() {
       </header>
 
       <main>
-        <section className="hero flex min-h-[530px] items-center md:min-h-[650px]">
-          <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-8">
+        <section className="relative flex min-h-[530px] items-center overflow-hidden md:min-h-[650px]">
+          <video autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover">
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-black/50"></div>
+          <div className="relative mx-auto w-full max-w-7xl px-6 py-24 md:px-8">
             <div className="max-w-2xl text-white">
               <p className="mb-6 text-xs font-semibold tracking-[0.35em] text-neutral-300">
                 THE NEW MEN'S COLLECTION
@@ -116,8 +120,8 @@ export default function App() {
                 key={category.name}
                 onClick={() => setSelectedCategory(category.name)}
                 className={`category-tile group flex min-h-40 flex-col justify-end border p-5 text-left transition md:min-h-56 md:p-8 ${selectedCategory === category.name
-                    ? "border-neutral-950 bg-neutral-950 text-white"
-                    : "border-neutral-200 hover:border-neutral-950"
+                  ? "border-neutral-950 bg-neutral-950 text-white"
+                  : "border-neutral-200 hover:border-neutral-950"
                   }`}
               >
                 <span className="mb-2 text-xs text-neutral-500">0{index + 1}</span>
