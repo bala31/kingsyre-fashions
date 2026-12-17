@@ -13,18 +13,18 @@ const categories = [
 
 // Demo products - tarvatha DB nunchi vastayi
 const allProducts = [
-  { id: 1, name: "Classic White T-Shirt", category: "T-Shirts", price: 499 },
-  { id: 2, name: "Black Oversized T-Shirt", category: "T-Shirts", price: 699 },
-  { id: 3, name: "Checked Casual Shirt", category: "Shirts", price: 999 },
-  { id: 4, name: "Formal White Shirt", category: "Shirts", price: 1199 },
-  { id: 5, name: "Slim Fit Blue Jeans", category: "Jeans", price: 1499 },
-  { id: 6, name: "Black Skinny Jeans", category: "Jeans", price: 1599 },
-  { id: 7, name: "Beige Chinos", category: "Trousers", price: 1299 },
-  { id: 8, name: "Black Formal Trousers", category: "Trousers", price: 1399 },
-  { id: 9, name: "Denim Jacket", category: "Jackets", price: 2499 },
-  { id: 10, name: "Bomber Jacket", category: "Jackets", price: 2999 },
-  { id: 11, name: "Kurta Set", category: "Ethnic Wear", price: 1999 },
-  { id: 12, name: "Sherwani", category: "Ethnic Wear", price: 4999 },
+  { id: 1, name: "Red BackPrint Oversized T-Shirt", category: "T-Shirts", price: 399, OrinalPrice: 599, image: "/images/tshirt1.png" },
+  { id: 2, name: "Balck Backprint Oversize T-Shirt", category: "T-Shirts",  price: 399, OrinalPrice: 599, image: "/images/tshirt3.png"  },
+  { id: 3, name: "Merun Checks Shirt", category: "Shirts",  price: 499, OrinalPrice: 699, image: "/images/shirt1.png"  },
+  { id: 4, name: "Red Checks Shirt", category: "Shirts",  price: 499, OrinalPrice: 699, image: "/images/shirt2.png"  },
+  { id: 5, name: "Slim Fit Blue Jeans", category: "Jeans",  price: 799, OrinalPrice: 1199, image: "/images/jeans2.png"  },
+  { id: 6, name: "Black Slim Fit Jeans", category: "Jeans",  price: 899, OrinalPrice: 1199, image: "/images/jeans1.png"  },
+  { id: 7, name: "Green Formal Trousers", category: "Trousers",  price: 699, OrinalPrice: 999, image: "/images/trouser2.png"  },
+  { id: 8, name: "Grey Formal Trousers", category: "Trousers",  price: 699, OrinalPrice: 999, image: "/images/trouser1.png"  },
+  { id: 9, name: "Denim Jacket", category: "Jackets",  price: 599, OrinalPrice: 899, image: "/images/jacket1.jpeg"  },
+  { id: 10, name: "Bomber Jacket", category: "Jackets",  price: 599, OrinalPrice: 899, image: "/images/jacket2.jfif"  },
+  { id: 11, name: "Kurta Set", category: "Ethnic Wear",  price: 1299, OrinalPrice: 1999, image: "/images/ethinic1.jpg"  },
+  { id: 12, name: "Sherwani", category: "Ethnic Wear",  price: 999, OrinalPrice: 1699, image: "/images/ethinic2.webp"  },
 ];
 
 export default function App() {
