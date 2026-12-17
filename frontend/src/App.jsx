@@ -3,28 +3,28 @@ import { ArrowRight, Heart, Menu, Search, ShoppingBag, UserRound, X } from "luci
 import api from "./services/api";
 
 const categories = [
-  { name: "T-Shirts", detail: "Everyday essentials" },
-  { name: "Shirts", detail: "Smart and casual" },
-  { name: "Jeans", detail: "Denim collection" },
-  { name: "Trousers", detail: "Made to move" },
-  { name: "Jackets", detail: "Layer with confidence" },
-  { name: "Ethnic Wear", detail: "Traditional style" },
+  { name: "T-Shirts", detail: "Everyday essentials", image: "/images/tshirthome.jpg" },
+  { name: "Shirts", detail: "Smart and casual", image: "/images/shirthome.jpg" },
+  { name: "Jeans", detail: "Denim collection", image: "/images/jeanshome.jpg" },
+  { name: "Trousers", detail: "Made to move", image: "/images/trouserhome.jpg" },
+  { name: "Jackets", detail: "Layer with confidence", image: "/images/jackethome.jpg" },
+  { name: "Ethnic Wear", detail: "Traditional style", image: "/images/ethinichome.jpg" },
 ];
 
 // Demo products - tarvatha DB nunchi vastayi
 const allProducts = [
-  { id: 1, name: "Red BackPrint Oversized T-Shirt", category: "T-Shirts", price: 399, OrinalPrice: 599, image: "/images/tshirt1.png" },
-  { id: 2, name: "Balck Backprint Oversize T-Shirt", category: "T-Shirts",  price: 399, OrinalPrice: 599, image: "/images/tshirt3.png"  },
-  { id: 3, name: "Merun Checks Shirt", category: "Shirts",  price: 499, OrinalPrice: 699, image: "/images/shirt1.png"  },
-  { id: 4, name: "Red Checks Shirt", category: "Shirts",  price: 499, OrinalPrice: 699, image: "/images/shirt2.png"  },
-  { id: 5, name: "Slim Fit Blue Jeans", category: "Jeans",  price: 799, OrinalPrice: 1199, image: "/images/jeans2.png"  },
-  { id: 6, name: "Black Slim Fit Jeans", category: "Jeans",  price: 899, OrinalPrice: 1199, image: "/images/jeans1.png"  },
-  { id: 7, name: "Green Formal Trousers", category: "Trousers",  price: 699, OrinalPrice: 999, image: "/images/trouser2.png"  },
-  { id: 8, name: "Grey Formal Trousers", category: "Trousers",  price: 699, OrinalPrice: 999, image: "/images/trouser1.png"  },
-  { id: 9, name: "Denim Jacket", category: "Jackets",  price: 599, OrinalPrice: 899, image: "/images/jacket1.jpeg"  },
-  { id: 10, name: "Bomber Jacket", category: "Jackets",  price: 599, OrinalPrice: 899, image: "/images/jacket2.jfif"  },
-  { id: 11, name: "Kurta Set", category: "Ethnic Wear",  price: 1299, OrinalPrice: 1999, image: "/images/ethinic1.jpg"  },
-  { id: 12, name: "Sherwani", category: "Ethnic Wear",  price: 999, OrinalPrice: 1699, image: "/images/ethinic2.webp"  },
+  { id: 1, name: "Red BackPrint Oversized T-Shirt", category: "T-Shirts", price: 399, originalPrice: 599, image: "/images/tshirt1.png" },
+  { id: 2, name: "Balck Backprint Oversize T-Shirt", category: "T-Shirts", price: 399, originalPrice: 599, image: "/images/tshirt3.png" },
+  { id: 3, name: "Merun Checks Shirt", category: "Shirts", price: 499, originalPrice: 699, image: "/images/shirt1.png" },
+  { id: 4, name: "Red Checks Shirt", category: "Shirts", price: 499, originalPrice: 699, image: "/images/shirt2.png" },
+  { id: 5, name: "Slim Fit Blue Jeans", category: "Jeans", price: 799, originalPrice: 1199, image: "/images/jeans2.png" },
+  { id: 6, name: "Black Slim Fit Jeans", category: "Jeans", price: 899, originalPrice: 1199, image: "/images/jeans1.png" },
+  { id: 7, name: "Green Formal Trousers", category: "Trousers", price: 699, originalPrice: 999, image: "/images/trouser2.png" },
+  { id: 8, name: "Grey Formal Trousers", category: "Trousers", price: 699, originalPrice: 999, image: "/images/trouser1.png" },
+  { id: 9, name: "Denim Jacket", category: "Jackets", price: 599, originalPrice: 899, image: "/images/jacket1.jpeg" },
+  { id: 10, name: "Bomber Jacket", category: "Jackets", price: 599, originalPrice: 899, image: "/images/jacket2.jfif" },
+  { id: 11, name: "Kurta Set", category: "Ethnic Wear", price: 1299, originalPrice: 1999, image: "/images/ethinic1.jpg" },
+  { id: 12, name: "Sherwani", category: "Ethnic Wear", price: 999, originalPrice: 1699, image: "/images/ethinic2.webp" },
 ];
 
 export default function App() {
@@ -119,14 +119,21 @@ export default function App() {
               <button
                 key={category.name}
                 onClick={() => setSelectedCategory(category.name)}
-                className={`category-tile group flex min-h-40 flex-col justify-end border p-5 text-left transition md:min-h-56 md:p-8 ${selectedCategory === category.name
-                  ? "border-neutral-950 bg-neutral-950 text-white"
-                  : "border-neutral-200 hover:border-neutral-950"
+                className={`category-tile group overflow-hidden border text-left transition ${selectedCategory === category.name
+                    ? "border-neutral-950 bg-neutral-950 text-white"
+                    : "border-neutral-200 hover:border-neutral-950"
                   }`}
               >
-                <span className="mb-2 text-xs text-neutral-500">0{index + 1}</span>
-                <h3 className="text-lg font-black md:text-2xl">{category.name}</h3>
-                <p className="mt-1 text-xs text-neutral-500">{category.detail}</p>
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="h-40 w-full object-cover md:h-56"
+                />
+                <div className="flex min-h-24 flex-col justify-end p-5 md:p-8">
+                  <span className="mb-2 text-xs text-neutral-500">0{index + 1}</span>
+                  <h3 className="text-lg font-black md:text-2xl">{category.name}</h3>
+                  <p className="mt-1 text-xs text-neutral-500">{category.detail}</p>
+                </div>
               </button>
             ))}
           </div>
@@ -150,12 +157,20 @@ export default function App() {
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
                 {filteredProducts.map((product) => (
                   <div key={product.id} className="border border-neutral-200 p-4 hover:border-neutral-950">
-                    <div className="flex h-40 items-center justify-center bg-neutral-100 text-4xl font-black text-neutral-300">
-                      {product.name.charAt(0)}
-                    </div>
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="h-40 w-full object-cover bg-neutral-100 md:h-64"
+                    />
                     <h4 className="mt-4 font-bold">{product.name}</h4>
                     <p className="mt-1 text-xs text-neutral-500">{product.category}</p>
-                    <p className="mt-2 font-black">₹{product.price}</p>
+                    <div className="mt-2 flex items-center gap-2">
+                      <span className="font-black">₹{product.price}</span>
+                      <span className="text-sm text-neutral-400 line-through">₹{product.originalPrice}</span>
+                      <span className="text-xs font-bold text-green-600">
+                        {Math.round((1 - product.price / product.originalPrice) * 100)}% OFF
+                      </span>
+                    </div>
                     <button className="mt-3 w-full bg-neutral-950 py-2 text-xs font-bold tracking-widest text-white hover:bg-neutral-800">
                       ADD TO CART
                     </button>
